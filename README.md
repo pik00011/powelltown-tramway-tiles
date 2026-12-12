@@ -1,8 +1,7 @@
 # Powelltown tramways map tiles
 
-XYZ map tiles of **"Map 2 Powelltown"** (18 June 2012) by Mike McCarthy for the
-Light Railway Research Society of Australia, showing the timber tramways and sawmills
-around Yarra Junction, Gladysdale and Powelltown, Victoria. Hosted with the author's permission.
+XYZ map tiles of the Powelltown showing the timber tramways and sawmills
+around Yarra Junction, Gladysdale and Powelltown, Victoria.
 
 Map © Mike McCarthy / Light Railway Research Society of Australia (lrrsa.org.au).
 Georeferenced to OpenStreetMap road data (© OpenStreetMap contributors); typical accuracy 5–15 m.
