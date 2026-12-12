@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powelltown tramways overlay</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html,body,#map{margin:0;height:100%}#ctl{position:absolute;z-index:1000;top:10px;right:10px;background:#fff;padding:8px 10px;font:14px sans-serif;border-radius:6px;box-shadow:0 1px 4px #0004;max-width:300px}code{font-size:12px;word-break:break-all}</style>
+</head><body><div id="map"></div>
+<div id="ctl"><b>Powelltown tramways</b><br>Overlay opacity <input id="op" type="range" min="0" max="1" step="0.05" value="0.7"><br>
+Tile URL:<br><code>https://pik00011.github.io/powelltown-tramway-tiles/tiles/{z}/{x}/{y}.png</code></div>
+<script>
+const map = L.map('map').setView([-37.84, 145.70], 13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const ov = L.tileLayer('tiles/{z}/{x}/{y}.png', {minZoom: 10, maxNativeZoom: 17, maxZoom: 19, opacity: 0.7,
+  attribution: 'Map 2 Powelltown &copy; Mike McCarthy / <a href="https://www.lrrsa.org.au/">LRRSA</a>'}).addTo(map);
+document.getElementById('op').oninput = e => ov.setOpacity(+e.target.value);
+</script></body></html>
