@@ -6,7 +6,9 @@
 <style>html,body,#map{margin:0;height:100%}#ctl{position:absolute;z-index:1000;top:10px;right:10px;background:#fff;padding:8px 10px;font:14px sans-serif;border-radius:6px;box-shadow:0 1px 4px #0004;max-width:300px}code{font-size:12px;word-break:break-all}</style>
 </head><body><div id="map"></div>
 <div id="ctl"><b>Powelltown tramways</b><br>Overlay opacity <input id="op" type="range" min="0" max="1" step="0.05" value="0.7"><br>
-Tile URL:<br><code>https://pik00011.github.io/powelltown-tramway-tiles/tiles/{z}/{x}/{y}.png</code></div>
+<label><input type="radio" name="l" value="tiles" checked> Original map</label> <label><input type="radio" name="l" value="vector"> Vector only</label><br>
+Tile URL:<br><code id="u">https://pik00011.github.io/powelltown-tramway-tiles/tiles/{z}/{x}/{y}.png</code><br>
+<a href="kml/powelltown-tramways.kmz">Download KMZ for Google Earth</a></div>
 <script>
 const map = L.map('map').setView([-37.84, 145.70], 13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
@@ -14,4 +16,9 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
 const ov = L.tileLayer('tiles/{z}/{x}/{y}.png', {minZoom: 10, maxNativeZoom: 17, maxZoom: 19, opacity: 0.7,
   attribution: 'Map 2 Powelltown &copy; Mike McCarthy / <a href="https://www.lrrsa.org.au/">LRRSA</a>'}).addTo(map);
 document.getElementById('op').oninput = e => ov.setOpacity(+e.target.value);
+document.querySelectorAll('input[name=l]').forEach(r => r.onchange = () => {
+  ov.setUrl(r.value + '/{z}/{x}/{y}.png');
+  document.getElementById('u').textContent = 'https://pik00011.github.io/powelltown-tramway-tiles/' + r.value + '/{z}/{x}/{y}.png';
+  if (r.value === 'vector') { ov.setOpacity(1); document.getElementById('op').value = 1; }
+});
 </script></body></html>
