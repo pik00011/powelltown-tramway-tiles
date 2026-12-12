@@ -14,7 +14,7 @@ https://pik00011.github.io/powelltown-tramway-tiles/tiles/{z}/{x}/{y}.png
 
 Zoom levels 10–17. This is the original map image.
 
-### Vector-only layer (tramways, sawmills, railway, place names)
+### Vector-only layer (tramways, roads, sawmills, railway, place names)
 
 Crisp lines on a transparent background, drawn from the traced vector data:
 
@@ -26,7 +26,7 @@ Sawmill names appear from zoom 16.
 
 ## Google Earth / GIS
 
-- [powelltown-tramways.kmz](kml/powelltown-tramways.kmz): tramways, sawmills (click for operators and years), railway, places, plus the original map as a switchable image layer.
+- [powelltown-tramways.kmz](kml/powelltown-tramways.kmz): tramways, roads and tracks, sawmills (click for operators and years), railway, places, plus the original map as a switchable image layer.
 - [powelltown-tramways.kml](kml/powelltown-tramways.kml): vector layers only, small and editable.
 
 Sawmill labels were matched to symbols automatically; three could not be matched (orange) and a few in crowded areas
